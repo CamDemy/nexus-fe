@@ -1,0 +1,27 @@
+<div class="page">
+  <div class="card">
+    <a class="back" routerLink="/">← Back</a>
+
+    <h2>Login</h2>
+    <p class="hint">Demo account: <b>{{ demoEmail }}</b> / <b>{{ demoPassword }}</b></p>
+
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+      <div class="field">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="admin@example.com" />
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input type="password" formControlName="password" placeholder="••••••" />
+      </div>
+
+      <div *ngIf="error" class="error">{{ error }}</div>
+
+      <div class="actions">
+        <button type="submit" [disabled]="form.invalid">Đăng nhập</button>
+        <a class="secondary" routerLink="/">Về Home</a>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<nav class="nav">
+  <a routerLink="/">Home</a>
+  <a routerLink="/auth/login">Login</a>
+
+  <span class="spacer"></span>
+
+  <ng-container *ngIf="user$ | async as user; else guest">
+    <span>Hi, {{ user.name }}</span>
+    <button (click)="logout()">Logout</button>
+  </ng-container>
+
+  <ng-template #guest>
+    <span>Guest</span>
+  </ng-template>
+</nav>
